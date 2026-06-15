@@ -29,17 +29,40 @@ let createUser = async (userData) => {
     let {username, email, password} = userData;
     password = await bcrypt.hash(password, 10);
     try {
-        let result = await db.query('INSERT INTO ccl2_users(username, email, password) VALUES (?, ?, ?)', [username, email, password])
-        let newUser = result[0];
-        return newUser
+        let data = await db.query('INSERT INTO ccl2_users(username, email, password) VALUES (?, ?, ?)', [username, email, password])
+        let result = data[0];
+        return result
     } catch(error) {
         throw error;
     }
 }
 
+let editUser = async (user, id) => {
+    try {
+        let data = await db.query('UPDATE ccl2_users SET ? WHERE id = ?', [user, id])
+        let result = data[0];
+        return result
+    } catch(error) {
+        throw error
+    }
+}
+
+let deleteUser = async (id) => {
+    try {
+        let data = await db.query('DELETE FROM ccl2_users WHERE id = ?', [id]);
+        let result = data[0];
+        return result;
+    } catch(error) {
+        throw error
+    }
+}
+
+
 
 module.exports = {
     getUsers,
     getUser,
-    createUser
+    createUser,
+    editUser,
+    deleteUser
 }
