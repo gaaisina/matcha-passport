@@ -10,10 +10,13 @@
 
 ## Day Nr. 1 – [Date]
 - ✅ **What I worked on today:**
+    Finished the basic set up, database connection. Implemented the mvc for users(CRUD)
 - 💡 **Biggest learning:**
+    Having structure and a plan is a game changer
 - ❌ **Biggest mistake/blocker:**
+    PAY ATTENTION TO DETAILS!!!! exports especially
 - 📌 **Notes for tomorrow:**
-
+    no notes for now. i got this!
 ---
 
 ## Day Nr. 2 – [Date]
