@@ -1,13 +1,10 @@
 # 📓 DevDiary
 
-> ⚠️ **Important:** This file must be written entirely in your own words.
-> AI-generated or AI-rephrased content (ChatGPT, Grammarly AI, Copilot, etc.) is **not allowed** and will result in **0 points** for this section. No exceptions.
 
 ---
 
 ## ✅ Part 1: Daily Dev Diary
 
-> Write one entry for each working day of the CCL. Short entries are fine — just make them clear and personal.
 
 ---
 
@@ -27,7 +24,7 @@
 
 ---
 
-> 🗓️ Add or remove day entries as needed to match the actual number of working days in your CCL.
+
 
 ---
 
