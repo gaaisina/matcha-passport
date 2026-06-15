@@ -1,0 +1,6 @@
+::1 - - [15/Jun/2026:10:53:27 +0000] "GET / HTTP/1.1" 200 27 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+::1 - - [15/Jun/2026:10:53:28 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+::1 - - [15/Jun/2026:10:53:31 +0000] "GET /cookies HTTP/1.1" 404 146 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+::1 - - [15/Jun/2026:16:15:42 +0000] "POST /users HTTP/1.1" 201 107 "-" "PostmanRuntime/7.54.0"
+::1 - - [15/Jun/2026:16:15:50 +0000] "GET /users HTTP/1.1" 200 126 "-" "PostmanRuntime/7.54.0"
+::1 - - [15/Jun/2026:16:15:57 +0000] "GET /users/1 HTTP/1.1" 200 124 "-" "PostmanRuntime/7.54.0"

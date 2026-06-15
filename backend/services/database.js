@@ -7,7 +7,7 @@ const config = mysql.createConnection({
     user: process.env.db_username,
     password: process.env.db_password,
     database: "cc251002",
-});
+}).promise();
 
 // function that actually creates the connection between configuration to the database
 config.connect(function(err) {

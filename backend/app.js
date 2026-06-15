@@ -55,8 +55,8 @@ app.use(morgan('short'));                                  // terminal logging
 const indexRouter = require('./routes/index');
 app.use('/', indexRouter);                  // handles: POST /login, GET /, misc demos
 
-// const usersRouter = require('./routes/users');
-// app.use('/users', usersRouter);             // handles: GET/POST /users, GET/PATCH/DELETE /users/:id
+const usersRouter = require('./routes/users');
+app.use('/users', usersRouter);             // handles: GET/POST /users, GET/PATCH/DELETE /users/:id
 
 
 
