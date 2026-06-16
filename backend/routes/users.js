@@ -9,5 +9,6 @@ router.get('/:id', userController.getUser);
 router.post('/', userController.createUser);
 router.patch('/:id', userController.editUser);
 router.delete('/:id', userController.deleteUser);
+router.use(authService.authenticateJWT);
 
 module.exports = router;
