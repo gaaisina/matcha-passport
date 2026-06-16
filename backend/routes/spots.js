@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const authService = require('../services/authentication');
+// const authService = require('../services/authentication');
 const spotsController = require('../controllers/spotsController');
 
 router.get('/', spotsController.getSpots)

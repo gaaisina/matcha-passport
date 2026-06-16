@@ -26,7 +26,7 @@ async function addSpot(req, res, next) {
         let spot = await spotsModel.addSpot(req.body)
         return res.json(spot)
     } catch(error) {
-        next(fail(500), 'something went wrong');
+        next(fail(500, 'something went wrong'));
     }
 }
 
@@ -35,7 +35,7 @@ async function editSpot(req, res, next) {
         let spot = await spotsModel.editSpot(req.body, req.params.id);
         return res.json(spot)
     } catch(error) {
-        next(fail(500),'something went wrong')
+        next(fail(500,'something went wrong'))
     }
 }
 
@@ -44,7 +44,7 @@ async function deleteSpot(req, res, next) {
         let spot = await spotsModel.deleteSpot(req.params.id);
         return res.json(spot)
     } catch {
-        next(fail(500), 'something went wrong')
+        next(fail(500, 'something went wrong'));
     }
 }
 module.exports = {

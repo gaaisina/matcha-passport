@@ -3,7 +3,7 @@ const router = express.Router();
 const authService = require('../services/authentication');
 const userController = require('../controllers/userController')
 
-router.use(authService.authenticateJWT);
+// router.use(authService.authenticateJWT);
 router.get('/', userController.getUsers);
 router.get('/:id', userController.getUser);
 router.post('/', userController.createUser);
