@@ -61,6 +61,9 @@ app.use('/users', usersRouter);   // handles: GET/POST /users, GET/PATCH/DELETE 
 const spotsRouter = require('./routes/spots');
 app.use('/spots', spotsRouter)
 
+const reviewsRouter = require('./routes/reviews');
+app.use('/spots', reviewsRouter);
+
 
 // ----- GLOBAL ERROR HANDLER -----
 // Express recognises error-handling middleware by the 4-parameter signature (err, req, res, next).
