@@ -31,8 +31,15 @@
 
 ---
 
-
-
+## Day Nr. 3 – [17.06.26]
+- ✅ **What I worked on today:**
+  finishing up th backend, created the stamps mvc
+- 💡 **Biggest learning:**
+  pay more attention to details!!!
+- ❌ **Biggest mistake/blocker:**
+  confusing req.params, req.body and req.user
+- 📌 **Notes for tomorrow:**
+ think how to make the backend better, what logic i could implement
 ---
 
 ## 🧠 Part 2: Final Personal Reflection
