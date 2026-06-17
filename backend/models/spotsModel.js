@@ -21,9 +21,9 @@ let getSpot = async(id) => {
 }
 
 let addSpot = async(spotData) => {
-    let {name, address, instagram, image} = spotData
+    let {name, address, instagram} = spotData
     try {
-        let data = await db.query('INSERT INTO ccl2_spots(name, address, instagram, image) VALUES(?, ?, ?, ?)',[name, address, instagram, image]);
+        let data = await db.query('INSERT INTO ccl2_spots(name, address, instagram) VALUES(?, ?, ?)',[name, address, instagram]);
         return data[0];
     } catch(error) {
         throw error;
