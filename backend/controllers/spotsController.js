@@ -23,16 +23,29 @@ async function getSpot(req, res, next) {
 
 async function addSpot(req, res, next) {
     try {
-        let spot = await spotsModel.addSpot(req.body)
-        return res.json(spot)
+        let nameAndCityCheck = await spotsModel.checkSpotByNameAndCity(req.body.name, req.body.city);
+        if (!nameAndCityCheck) {
+            const spotData = {
+                name: req.body.name,
+                city: req.body.city,
+                instagram: req.body.instagram,
+                created_by: req.user.id
+            }
+            let spot = await spotsModel.addSpot(spotData)
+            return res.json(spot)
+        } else {
+            next(fail(409, 'the spot with the same name and city has already been added'))
+        }
+
     } catch(error) {
+        console.log(error)
         next(fail(500, 'something went wrong'));
     }
 }
 
 async function editSpot(req, res, next) {
     try {
-        let spot = await spotsModel.editSpot(req.body, req.params.id);
+        let spot = await spotsModel.editSpot(req.body, req.params.id, req.user.username);
         return res.json(spot)
     } catch(error) {
         next(fail(500,'something went wrong'))
@@ -41,7 +54,7 @@ async function editSpot(req, res, next) {
 
 async function deleteSpot(req, res, next) {
     try {
-        let spot = await spotsModel.deleteSpot(req.params.id);
+        let spot = await spotsModel.deleteSpot(req.params.id, req.user.username);
         return res.json(spot)
     } catch {
         next(fail(500, 'something went wrong'));

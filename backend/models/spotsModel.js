@@ -20,28 +20,38 @@ let getSpot = async(id) => {
     }
 }
 
+let checkSpotByNameAndCity = async(name, city) => {
+    try {
+        let data = await db.query('SELECT * FROM ccl2_spots WHERE name = ? AND city = ?',[name, city]);
+        // same thing as checking the stamps per user per spot
+        let check = data[0];
+        return check[0];
+    } catch(error) {
+        throw error
+    }
+}
 let addSpot = async(spotData) => {
-    let {name, address, instagram} = spotData
+    let {name, city, instagram, created_by} = spotData
     try {
-        let data = await db.query('INSERT INTO ccl2_spots(name, address, instagram) VALUES(?, ?, ?)',[name, address, instagram]);
+        let data = await db.query('INSERT INTO ccl2_spots(name, city, instagram, created_by) VALUES(?, ?, ?, ?)',[name, city, instagram, created_by]);
         return data[0];
     } catch(error) {
         throw error;
     }
 }
 
-let editSpot = async(spot, id) => {
+let editSpot = async(spot, id, user_id) => {
     try {
-        let data = await db.query('UPDATE ccl2_spots SET ? WHERE id = ? ', [spot, id]);
+        let data = await db.query('UPDATE ccl2_spots SET ? WHERE id = ? AND created_by = ? ', [spot, id, user_id]);
         return data[0];
     } catch(error) {
         throw error;
     }
 }
 
-let deleteSpot = async(id) => {
+let deleteSpot = async(id, user_id) => {
     try {
-        let data = await db.query('DELETE FROM ccl2_spots WHERE id = ?', [id]);
+        let data = await db.query('DELETE FROM ccl2_spots WHERE id = ? AND created_by = ? ', [id, user_id]);
         return data[0]
     } catch(error) {
         throw error;
@@ -51,6 +61,7 @@ let deleteSpot = async(id) => {
 module.exports = {
     getSpots,
     getSpot,
+    checkSpotByNameAndCity,
     addSpot,
     editSpot,
     deleteSpot
