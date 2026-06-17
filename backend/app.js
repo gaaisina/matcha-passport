@@ -64,6 +64,8 @@ app.use('/spots', spotsRouter)
 const reviewsRouter = require('./routes/reviews');
 app.use('/spots', reviewsRouter);
 
+const stampsRouter = require('./routes/stamps');
+app.use('/passport', stampsRouter);
 
 // ----- GLOBAL ERROR HANDLER -----
 // Express recognises error-handling middleware by the 4-parameter signature (err, req, res, next).

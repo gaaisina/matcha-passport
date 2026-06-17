@@ -8,7 +8,7 @@
 
 ---
 
-## Day Nr. 1 – [Date]
+## Day Nr. 1 – [15.06.2026]
 - ✅ **What I worked on today:**
     Finished the basic set up, database connection. Implemented the mvc for users(CRUD)
 - 💡 **Biggest learning:**
@@ -19,11 +19,15 @@
     no notes for now. i got this!
 ---
 
-## Day Nr. 2 – [Date]
+## Day Nr. 2 – [16.06.26]
 - ✅ **What I worked on today:**
+    Today I did the authorization with JWT, the spots mvc and teh reviews mvc
 - 💡 **Biggest learning:**
+    I need be a little bit more patient, and not rush too much with finsing a solution
 - ❌ **Biggest mistake/blocker:**
+    rushing
 - 📌 **Notes for tomorrow:**
+    Finalize the design
 
 ---
 
