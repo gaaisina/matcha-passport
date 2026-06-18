@@ -13,8 +13,13 @@ async function getUsers(req, res, next) {
 
 async function getUser(req, res, next) {
     try {
-       let user = await userModel.getUser(req.params.id);
-       return res.json(user)
+        if (req.user.id == req.params.id) {
+            let user = await userModel.getUser(req.params.id);
+            console.log(user)
+            return res.json(user);
+        } else {
+            next(fail(403, ' you are not allowed to see this user'))
+        }
     } catch(error) {
         console.log(error)
         next(fail(404, 'user not found'))
@@ -33,8 +38,16 @@ async function createUser(req, res, next) {
 
 async function editUser(req, res, next) {
     try  {
-        let user = await userModel.editUser(req.body, req.params.id)
-        return res.json(user)
+        if (req.user.id == req.params.id) {
+            const userObj = {
+                username:req.body.username,
+                email: req.body.email
+            }
+            let user = await userModel.editUser(userObj, req.params.id)
+            return res.json(user)
+        } else {
+            next(fail(403, 'you are not allowed to edit this user'))
+        }
     } catch(error) {
         console.log(error)
         next(fail(500, 'something went wrong'))
@@ -43,8 +56,12 @@ async function editUser(req, res, next) {
 
 async function deleteUser(req, res, next) {
     try {
-        let user = await userModel.deleteUser(req.params.id);
-        return res.json(user)
+        if (req.user.id == req.params.id) {
+            let user = await userModel.deleteUser(req.params.id);
+            return res.json(user)
+        } else {
+            next(fail(403, 'you are not allowed to delete this user'))
+        }
     } catch(error) {
         console.log(error)
         next(fail(500, "something went wrong"))

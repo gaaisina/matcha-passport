@@ -6,7 +6,7 @@ const bcrypt = require('bcrypt');
 
 let getUsers = async () => {
     try {
-        let result = await db.query('SELECT * FROM ccl2_users');
+        let result = await db.query('SELECT id, username, email FROM ccl2_users');
         return result[0];
     } catch(error) {
         throw error;
@@ -15,7 +15,7 @@ let getUsers = async () => {
 
 let getUser = async (id) => {
     try {
-        let result = await db.query('SELECT * FROM ccl2_users WHERE id = ?', [id])
+        let result = await db.query('SELECT id, username, email FROM ccl2_users WHERE id = ?', [id])
         let rows = result[0];
         return rows[0];
     } catch(error) {
