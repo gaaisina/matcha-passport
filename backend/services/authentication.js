@@ -37,16 +37,25 @@ async function authenticateUser({email, password}, res, next) {
 }
 
 async function authenticateJWT(req, res, next) {
-    const token = req.headers['authorization'].split(' ')[1];
-
-    if (token) {
-        jwt.verify(token, access_token_secret, (err, payload) => {
-            if (err) {
-                return next(fail(403,'token is invalid'))
-            }
-            req.user = payload;
-            next(); // go to the route handler
-        })
+    // read the header
+    const header = req.headers['authorization']
+    // if there is no header, the app will not crash but send an error
+    if(header) {
+        // Expected format is "Bearer <token>". Splitting on the space gives ["Bearer", "<token>"],
+        // and [1] grabs the token itself. If the header is malformed (no space / no token),
+        // this comes back undefined — which the inner check catches.
+        const token = header.split(' ')[1];
+        if (token) {
+            // verify the token with the secret
+            jwt.verify(token, access_token_secret, (err, payload) => {
+                if (err) {
+                    return next(fail(403,'token is invalid'))
+                }
+                req.user = payload;
+                next(); // go to the route handler
+            })} else {
+            return next(fail(401, 'invalid authorization header'))
+        }
     } else {
         return next(fail(401, 'token not provided'))
     }
