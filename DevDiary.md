@@ -39,7 +39,7 @@
 - ❌ **Biggest mistake/blocker:**
   confusing req.params, req.body and req.user
 - 📌 **Notes for tomorrow:**
- think how to make the backend better, what logic i could implement
+ add the id check for spots mvc, so that only the user who created the spot can edit it
 ---
 
 ## 🧠 Part 2: Final Personal Reflection

@@ -45,8 +45,13 @@ async function addSpot(req, res, next) {
 
 async function editSpot(req, res, next) {
     try {
-        let spot = await spotsModel.editSpot(req.body, req.params.id, req.user.username);
-        return res.json(spot)
+        let checkUserId = await spotsModel.checkUserId(req.body.created_by);
+        if (checkUserId) {
+            let spot = await spotsModel.editSpot(req.body, req.params.id, req.user.username);
+            return res.json(spot)
+        } else {
+            next(fail(401, 'you are not allowed to edit this spot'))
+        }
     } catch(error) {
         next(fail(500,'something went wrong'))
     }
@@ -54,8 +59,13 @@ async function editSpot(req, res, next) {
 
 async function deleteSpot(req, res, next) {
     try {
-        let spot = await spotsModel.deleteSpot(req.params.id, req.user.username);
-        return res.json(spot)
+        let checkUserId = await spotsModel.checkUserId(req.body.created_by)
+        if (checkUserId) {
+            let spot = await spotsModel.deleteSpot(req.params.id, req.user.username);
+            return res.json(spot)
+        } else {
+            next(fail(401, 'you are not allowed to delete this spot'))
+        }
     } catch {
         next(fail(500, 'something went wrong'));
     }

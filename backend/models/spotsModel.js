@@ -40,6 +40,16 @@ let addSpot = async(spotData) => {
     }
 }
 
+let checkUserId = async(created_by) => {
+    try {
+        let data = await db.query('SELECT * FROM ccl2_spots WHERE created_by = ?', [created_by]);
+        let check = data[0];
+        return check[0]
+    } catch(error) {
+        throw error;
+    }
+}
+
 let editSpot = async(spot, id, user_id) => {
     try {
         let data = await db.query('UPDATE ccl2_spots SET ? WHERE id = ? AND created_by = ? ', [spot, id, user_id]);
@@ -63,6 +73,7 @@ module.exports = {
     getSpot,
     checkSpotByNameAndCity,
     addSpot,
+    checkUserId,
     editSpot,
     deleteSpot
 }
