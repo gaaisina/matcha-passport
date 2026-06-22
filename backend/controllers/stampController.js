@@ -27,7 +27,7 @@ async function addStamp(req, res, next) {
                 note: req.body.note
             }
             let stamp = await stampModel.addStamp(stampData)
-            return res.json(stamp)
+            return res.status(200).json({ message: 'stamp added successfully' })
         } else {
             next(fail(409, 'you have already stamped this spot'));
         }

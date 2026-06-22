@@ -32,7 +32,7 @@ async function addSpot(req, res, next) {
                 created_by: req.user.id
             }
             let spot = await spotsModel.addSpot(spotData)
-            return res.json(spot)
+            return res.status(200).json({ message: 'spot added successfully' })
         } else {
             next(fail(409, 'the spot with the same name and city has already been added'))
         }

@@ -21,7 +21,7 @@ async function addReview(req, res, next) {
             rating: req.body.rating
         }
         let review = await reviewModel.addReview(reviewData);
-        return res.json(review);
+        return res.status(201).json({ message: 'review added successfully' });
     } catch(error) {
         console.log(error)
         next(fail(500, 'something went wrong'));

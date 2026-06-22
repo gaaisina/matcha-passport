@@ -29,7 +29,7 @@ async function getUser(req, res, next) {
 async function createUser(req, res, next) {
     try {
         let user = await userModel.createUser(req.body)
-        return res.status(201).json(user)
+        return res.status(201).json({ message: 'account created successfully' })
     } catch(error)  {
         console.log(error)
         next(fail(500, 'something went wrong'))
