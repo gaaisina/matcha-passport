@@ -41,7 +41,34 @@
 - 📌 **Notes for tomorrow:**
  add the id check for spots mvc, so that only the user who created the spot can edit it
 ---
-
+## Day Nr. 4 – [18.06.26]
+- ✅ **What I worked on today:**
+  debugging, finishing the backend
+- 💡 **Biggest learning:
+   detaiiils
+- ❌ **Biggest mistake/blocker:**
+  typing mistakes
+- 📌 **Notes for tomorrow:**
+    finish the backend
+---
+## Day Nr. 5 – [19.06.26]
+- ✅ **What I worked on today:**
+  added some security, removing and adding minor things
+- 💡 **Biggest learning:**
+- ❌ **Biggest mistake/blocker:**
+- 📌 **Notes for tomorrow:**
+  start frotnend
+---
+## Day Nr. 6 – [22.06.26]
+- ✅ **What I worked on today:**
+  started the frontend
+- 💡 **Biggest learning:**
+  need to go through front end theory
+- ❌ **Biggest mistake/blocker:**
+  forgetting how to use react
+- 📌 **Notes for tomorrow:**
+  do a lot of frontend
+---
 ## 🧠 Part 2: Final Personal Reflection
 
 > Answer each question below in your own words. There is no minimum length, but your answers should be genuine and specific to your experience. Reflecting should go deep into your personal learning journey, not just surface-level observations. Be honest about both successes and struggles. This is the most important part of your CCL.

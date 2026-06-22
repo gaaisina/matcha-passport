@@ -1,0 +1,29 @@
+.spot-card {
+    width: 300px;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e0e8dc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.spot-card:hover {
+    box-shadow: 0 6px 20px rgba(74, 124, 58, 0.15);
+    transform: translateY(-3px);
+}
+
+/* the spot name */
+.spot-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+    color: #2f4a25;          /* dark matcha green */
+    font-family: 'Quicksand', sans-serif;  /* match your round heading font */
+}
+
+/* city + instagram */
+.spot-card p {
+    margin: 0.25rem 0;
+    color: #5a6b52;
+    font-size: 0.95rem;
+}
