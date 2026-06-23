@@ -1,6 +1,6 @@
 
 import {useState, useEffect} from 'react'
-import {useNavigate} from 'react-router-dom'
+import {useNavigate, Link} from 'react-router-dom'
 import '../styles/HomePage.css'
 import Navbar from '../components/Navbar'
 import SpotCard from '../components/SpotCard'
@@ -42,8 +42,13 @@ function HomePage() {
                 </div>
 
                 <div className='spots-grid'>
+                    {/*mapping the spot*/}
                     {spots.map(spot => (
-                        <SpotCard key={spot.id} spot={spot}/>
+                        // a spot card wrapped in a link, the key is in link,
+                        // because react needs it to be on the outermost element
+                        <Link to={`/spots/${spot.id}`} key={spot.id}>
+                            <SpotCard spot={spot}/>
+                        </Link>
                     ))}
                 </div>
             </div>

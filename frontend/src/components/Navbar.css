@@ -22,26 +22,47 @@
 }
 
 
-.nav-links {
+
+
+.nav-links{
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
 .nav-links a {
-  color: white;
+  color: #F2EDE3;
   text-decoration: none;
   font-size: 25px;
   font-weight: 500;
+  position: relative;
 }
 
-.nav-links a:hover {
-  /*opacity: 0.8;*/
+.nav-links a.nav-links:hover {
   text-decoration: underline;
 }
 
+.nav-links a.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  text-decoration: none;       /* kill the link underline */
+  padding: 8px 18px;           /* makes it button-sized */
+  border-radius: 20px;         /* rounded pill shape */
+  font-weight: 600;
+  color: #6B9B72;
+  background: #F2EDE3;
+  transition: background 0.2s, color 0.2s;
+
+}
+.nav-links a.nav-btn:hover {
+  background: #3A5740;
+  color: #F2EDE3;
+
+}
 .nav-links a:focus-visible,
 .navbar h2 a:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid #F2EDE3;
   outline-offset: 2px;
 }
+

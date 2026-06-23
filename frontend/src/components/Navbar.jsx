@@ -2,15 +2,25 @@ import {Link} from 'react-router-dom'
 import './Navbar.css'
 
 function Navbar() {
+    const token = localStorage.getItem('token');
+
     return(
         <nav className="navbar">
             <h2><Link to='/'>MatchaPassport</Link></h2>
 
             <div className="nav-links">
-                <Link to="/">Spots</Link>
-                <Link to='/passport'>Passport</Link>
-                <Link to='/profile'>Profile</Link>
-
+                {token ? (
+                    <>
+                        <Link to="/">Spots</Link>
+                        <Link to='/passport'>Passport</Link>
+                        <Link to='/profile'>Profile</Link>
+                    </>
+                ) : (
+                    <>
+                        <Link to='/login' className='nav-btn'>Login</Link>
+                        <Link to='/register' className='nav-btn'>Register</Link>
+                    </>
+                )}
             </div>
         </nav>
     )
