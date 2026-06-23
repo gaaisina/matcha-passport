@@ -7,6 +7,8 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
 import SpotPage from './pages/SpotPage';
+import UserProfile from './pages/UserProfile';
+import ProtectedRoute from './pages/ProtectedRoute.jsx';
 
 function App() {
     return (
@@ -17,7 +19,7 @@ function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path={"/spots/:id"} element={<SpotPage/>} />
-
+                <Route path="/profile/:id" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
             </Routes>
         </Router>
     );
