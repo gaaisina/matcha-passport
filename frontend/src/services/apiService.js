@@ -1,5 +1,5 @@
-const API_URL = `${import.meta.env.production.VITE_API_URL}`;
-
+const API_URL = `${import.meta.env.VITE_API_URL}`;
+console.log('API_URL is:', API_URL);
 // fetching the token form backend
 function getAuthToken() {
     return localStorage.getItem('token')
@@ -33,11 +33,11 @@ export const login = async(email, password) => {
 // ── USERS ─────────────────────────────────────────────────────
 
 // POST /users — create a new user account (public, no token needed)
-export const register = async(form) => {
+export const register = async(username, email, password) => {
     const response = await fetch (`${API_URL}/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({username, email, password}),
     })
     return handleResponse(response);
 }

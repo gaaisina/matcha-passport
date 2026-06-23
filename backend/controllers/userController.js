@@ -1,5 +1,8 @@
 const userModel = require('../models/userModel.js')
 const {fail} = require('../utils/fail')
+const jwt = require('jsonwebtoken')
+require('dotenv').config();
+const access_token_secret = process.env.access_token_secret
 
 async function getUsers(req, res, next) {
     try {
@@ -29,7 +32,8 @@ async function getUser(req, res, next) {
 async function createUser(req, res, next) {
     try {
         let user = await userModel.createUser(req.body)
-        return res.status(201).json({ message: 'account created successfully' })
+        const accessToken = jwt.sign({id: user.insertId, username: req.body.username}, access_token_secret, {expiresIn: '1h'});
+        return res.status(201).json({ message: 'account created successfully' , token: accessToken})
     } catch(error)  {
         console.log(error)
         next(fail(500, 'something went wrong'))

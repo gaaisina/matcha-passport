@@ -2,8 +2,8 @@ function SpotCard({ spot }) {
     return (
         <div className="spot-card">
             <h2>{spot.name}</h2>
-            <p>{spot.city}</p>
-            <p>{spot.instagram}</p>
+            <p>Location: {spot.city}</p>
+            <p>Instagram: {spot.instagram}</p>
         </div>
     );
 }
