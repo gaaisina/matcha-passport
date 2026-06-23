@@ -1,4 +1,4 @@
-const API_URL = `${import.meta.env.VITE_API_URL}`;
+const API_URL = `${import.meta.env.production.VITE_API_URL}`;
 
 // fetching the token form backend
 function getAuthToken() {

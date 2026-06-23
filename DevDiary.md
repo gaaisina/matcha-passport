@@ -69,6 +69,36 @@
 - 📌 **Notes for tomorrow:**
   do a lot of frontend
 ---
+## Day Nr. 7 – [23.06.26]
+- ✅ **What I worked on today:**
+  started the frontend
+- 💡 **Biggest learning:**
+  need to go through front end theory
+- ❌ **Biggest mistake/blocker:**
+  forgetting how to use react
+- 📌 **Notes for tomorrow:**
+  do a lot of frontend
+---
+## Day Nr. 8 – [24.06.26]
+- ✅ **What I worked on today:**
+  started the frontend
+- 💡 **Biggest learning:**
+  need to go through front end theory
+- ❌ **Biggest mistake/blocker:**
+  forgetting how to use react
+- 📌 **Notes for tomorrow:**
+  do a lot of frontend
+---
+## Day Nr. 9 – [25.06.26]
+- ✅ **What I worked on today:**
+  started the frontend
+- 💡 **Biggest learning:**
+  need to go through front end theory
+- ❌ **Biggest mistake/blocker:**
+  forgetting how to use react
+- 📌 **Notes for tomorrow:**
+  do a lot of frontend
+---
 ## 🧠 Part 2: Final Personal Reflection
 
 > Answer each question below in your own words. There is no minimum length, but your answers should be genuine and specific to your experience. Reflecting should go deep into your personal learning journey, not just surface-level observations. Be honest about both successes and struggles. This is the most important part of your CCL.
