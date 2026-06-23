@@ -13,7 +13,6 @@ function HomePage() {
     const[spots, setSpots] = useState([]);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true);
-    // const [isLoggedIn, setIsLoggedIn] = useState(false);
     // const navigate = useNavigate();
 
     useEffect(() => {
