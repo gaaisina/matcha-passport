@@ -1,5 +1,5 @@
 import {useState, useEffect } from 'react'
-import {useNavigate, useParams} from 'react-router-dom'
+import {useNavigate, useParams, Link} from 'react-router-dom'
 import '../styles/UserProfile.css'
 import Navbar from '../components/Navbar.jsx'
 import {getUserById, editUser, deleteUser} from '../services/apiService'
@@ -10,6 +10,7 @@ function UserProfile() {
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
+    const {id} = useParams();
 
     useEffect(() => {
         getUserById(id)

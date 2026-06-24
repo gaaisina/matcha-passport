@@ -61,6 +61,30 @@
 /*    margin: 0.25rem 0;*/
 /*}*/
 
+.review-section-header {
+    color: #3A5740;
+    display: flex;
+    justify-content: space-between;
+}
+
+.review-section-header > button {
+    width: 24%;
+    height: 48px;
+    border: none;
+    border-radius: 16px;
+    background: #3A5740;
+    color: #FAF7F2;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    /*padding: 1rem 0 ;*/
+}
+
+.review-section-header > button:hover {
+    background: #FAF7F2;
+    border: 3px solid #3A5740;
+    color: #3A5740;
+}
 .review-section ul {
     list-style: none;
     padding: 0;

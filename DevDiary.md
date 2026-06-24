@@ -71,11 +71,11 @@
 ---
 ## Day Nr. 7 – [23.06.26]
 - ✅ **What I worked on today:**
-  started the frontend
+  doing the frontend
 - 💡 **Biggest learning:**
-  need to go through front end theory
+  should've spent more time on design before the ccl
 - ❌ **Biggest mistake/blocker:**
-  forgetting how to use react
+  remembering react
 - 📌 **Notes for tomorrow:**
   do a lot of frontend
 ---

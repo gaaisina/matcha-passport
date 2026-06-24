@@ -11,10 +11,10 @@
   font-family: Nunito, sans-serif;
 }
 
-.navbar h2 {
+.navbar-logo {
   margin: 0;
 }
-.navbar h2 a{
+.navbar-logo {
   color: #FAF7F2;
   text-decoration: none;
   font-weight: 700;

@@ -19,7 +19,9 @@ function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path={"/spots/:id"} element={<SpotPage/>} />
-                <Route path="/profile/:id" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+                {/*protected routes*/}
+                <Route path='/add-spot' element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+                <Route path="/profile/:id" element={<ProtectedRoute><AddSpotPage /></ProtectedRoute>} />
             </Routes>
         </Router>
     );

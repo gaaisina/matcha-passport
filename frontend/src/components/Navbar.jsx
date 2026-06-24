@@ -6,14 +6,14 @@ function Navbar() {
 
     return(
         <nav className="navbar">
-            <h2><Link to='/'>MatchaPassport</Link></h2>
+            <Link to='/' className='navbar-logo'>MatchaPassport</Link>
 
             <div className="nav-links">
                 {token ? (
                     <>
                         <Link to="/">Spots</Link>
                         <Link to='/passport'>Passport</Link>
-                        <Link to='/profile'>Profile</Link>
+                        <Link to='/profile/:id'>Profile</Link>
                     </>
                 ) : (
                     <>

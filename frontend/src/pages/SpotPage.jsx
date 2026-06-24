@@ -7,10 +7,15 @@ import { getSpotById, editSpot, deleteSpot, getReviews, addReview} from '../serv
 function SpotPage() {
     const [spot, setSpot] = useState(null) // null because the object shouldnt exist until the fetch returns
     const [reviews, setReviews] = useState([]) // will use .map later
+    const [reviewText, setReviewText] = useState('');
+    const [reviewRating, setReviewRating] = useState('');
+    const [showForm, setShowForm] = useState(false);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true)
 
     const { id } = useParams();
+
+    const token = localStorage.getItem('token');
 
     useEffect(() => {
         getSpotById(id)
@@ -33,6 +38,24 @@ function SpotPage() {
                 setIsLoading(false)
             })
         },[])
+    // add review logic:
+    // post the review, get teh updated list, then show it
+    const handleAddReview = (e) => {
+        e.preventDefault();
+        setError('');
+        // id - spot id, form params
+        // sending back an object with the data (look in the datbase)
+        addReview(id, {text: reviewText, rating: reviewRating})
+            // bget abck the fresh array from backend
+            .then(() => getReviews(id))
+            .then(data => {
+                setReviews(data)
+                setReviewText('')
+                setReviewRating('5');
+                setShowForm(false);
+            })
+            .catch(error => setError(error.message))
+    }
 
     if (isLoading) return <div>Loading...</div>;
     if (error) return <div>{error}</div>;
@@ -42,7 +65,6 @@ function SpotPage() {
             <Navbar/>
             <div className='spot-page-container'>
                 <Link to='/' className='back-link'>← Back to spots</Link>
-                {/*<Link to='/' className='back-link'>← Back to spots</Link>*/}
                 <div className='spot-info'>
 
                     <h1>{spot.name}</h1>
@@ -50,15 +72,48 @@ function SpotPage() {
                     <p>Instagram: {spot.instagram}</p>
 
                     <div className='review-section'>
-                        <h2>Reviews</h2>
+                        <div className='review-section-header'>
+                            <h2>Reviews</h2>
+                            {token && (
+                                <button onClick={() => setShowForm(!showForm)} aria-expanded={showForm}>Add review</button>
+                            )}
+
+
+                            {showForm && (
+                                <form onSubmit={handleAddReview}>
+                                    <div>
+                                        <label htmlFor='reviewText'>Add text:</label>
+                                        <textarea                                            type='text'
+                                            id='reviewText'
+                                            value={reviewText}
+                                            // when the user types, update what they see
+                                            onChange={(e) => setReviewText(e.target.value)}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label htmlFor='reviewRating'>Rate:</label>
+                                        <select
+                                            id='reviewRating'
+                                            value={reviewRating}
+                                            onChange={(e) => setReviewRating(e.target.value)}
+                                            required
+                                        >
+                                            <option value=''>Select rating</option>
+                                            <option value='1'>1</option>
+                                            <option value='2'>2</option>
+                                            <option value='3'>3</option>
+                                            <option value='4'>4</option>
+                                            <option value='5'>5</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit">Submit</button>
+                                </form>
+                            )}
+                        </div>
+
                         <ul>
-                            {/*{reviews.map(review => (*/}
-                            {/*    <li key={review.id}>*/}
-                            {/*        <p>{review.text}</p>*/}
-                            {/*        <p>{review.rating}/5</p>*/}
-                            {/*        <p>{new Date(review.created_at).toLocaleDateString()}</p>*/}
-                            {/*    </li>*/}
-                            {/*))}*/}
                             {reviews.map(review => (
                                 <li key={review.id} className="review-card">
                                     <div className="review-header">
