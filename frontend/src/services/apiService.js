@@ -101,14 +101,14 @@ export const addSpot = async(form) => {
 }
 
 // PATCH /spots/:id — edit the spot (requires login)
-export const editSpot = async(id, data) => {
+export const editSpot = async(id, form) => {
     const response = await fetch(`${API_URL}/spots/${id}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${getAuthToken()}`
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify(form)
     });
     return handleResponse(response);
 }

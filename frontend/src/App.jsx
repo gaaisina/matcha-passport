@@ -22,7 +22,7 @@ function App() {
                 <Route path={"/spots/:id"} element={<SpotPage/>} />
                 {/*protected routes*/}
                 <Route path='/add-spot' element={<ProtectedRoute><AddSpotPage /></ProtectedRoute>} />
-                <Route path="/profile/:id" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+                <Route path="/profile" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
             </Routes>
         </Router>
     );
