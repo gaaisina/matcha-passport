@@ -8,6 +8,7 @@ import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
 import SpotPage from './pages/SpotPage';
 import UserProfile from './pages/UserProfile';
+import AddSpotPage from './pages/AddSpotPage';
 import ProtectedRoute from './pages/ProtectedRoute.jsx';
 
 function App() {
@@ -20,8 +21,8 @@ function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path={"/spots/:id"} element={<SpotPage/>} />
                 {/*protected routes*/}
-                <Route path='/add-spot' element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
-                <Route path="/profile/:id" element={<ProtectedRoute><AddSpotPage /></ProtectedRoute>} />
+                <Route path='/add-spot' element={<ProtectedRoute><AddSpotPage /></ProtectedRoute>} />
+                <Route path="/profile/:id" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
             </Routes>
         </Router>
     );

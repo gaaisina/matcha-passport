@@ -1,0 +1,84 @@
+/*.add-spot-section {*/
+/*    max-width: 610px;        !* 500 + the 8px border on each side *!*/
+/*    margin: 2rem auto;*/
+/*    padding: 20px;*/
+/*}*/
+
+.add-spot-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    overflow: hidden;
+}
+.back-link {
+    margin-bottom: 2rem;
+    color: #3A5740;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+
+.add-spot-section h1 {
+    text-align: center;
+    font-weight: 800;
+    font-size: 32px;
+    color: #1E180E;
+    margin: 0 0 24px;
+}
+
+.add-spot-card {
+    background: #6B9B72;
+    border-radius: 25px;
+    padding: 50px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+.add-spot-card label {
+    display: block;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E180E;
+    margin-bottom: 6px;
+}
+
+.add-spot-section input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1.5px solid #e0e0e0;
+    font-size: 20px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    color: #1E180E;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.add-spot-section input:focus {
+    border-color: #3A5740;
+}
+
+.add-spot-section button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 16px;
+    color: #6B9B72;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.add-spot-section button:hover {
+    transform: scale(1.05);
+}

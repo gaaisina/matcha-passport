@@ -92,7 +92,9 @@ export const getSpotById = async(id) => {
 export const addSpot = async(form) => {
     const response = await fetch(`${API_URL}/spots`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json' ,
+            'Authorization': `Bearer ${getAuthToken()}`},
         body: JSON.stringify(form),
     });
     return handleResponse(response);

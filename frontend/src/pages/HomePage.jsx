@@ -15,6 +15,8 @@ function HomePage() {
     const [isLoading, setIsLoading] = useState(true);
     // const navigate = useNavigate();
 
+    const token = localStorage.getItem('token');
+
     useEffect(() => {
         getSpots()
             .then(data => {
@@ -37,7 +39,9 @@ function HomePage() {
 
                 <div className='home-header'>
                     <h1>Discover the Spots</h1>
-                    <button>Add a spot</button>
+                    {token && (
+                        <button><Link to='/add-spot'>Add a spot</Link></button>
+                    )}
                 </div>
 
                 <div className='spots-grid'>

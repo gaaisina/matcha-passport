@@ -10,6 +10,8 @@ function RegisterPage() {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+
+
     const handleRegister = (e) => {
         e.preventDefault();
         setError('');
@@ -23,6 +25,8 @@ function RegisterPage() {
             })
             .catch(error => setError(error.message))
     }
+
+
     return (
         <div className='register-section'>
             <div className="register-card">

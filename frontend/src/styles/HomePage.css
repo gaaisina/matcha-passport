@@ -19,11 +19,15 @@ body {
     border: none;
     border-radius: 16px;
     background: #3A5740;
+    cursor: pointer;
+    /*margin-top: 8px;*/
+}
+
+.home-header button a {
     color: #FAF7F2;
     font-size: 16px;
     font-weight: 700;
-    cursor: pointer;
-    /*margin-top: 8px;*/
+    text-decoration: none;
 }
 
 .spots-grid {
