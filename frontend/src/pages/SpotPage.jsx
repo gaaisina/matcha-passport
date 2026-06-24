@@ -13,9 +13,13 @@ function SpotPage() {
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true)
 
+    const navigate = useNavigate();
+
     const { id } = useParams();
 
     const token = localStorage.getItem('token');
+
+    const loggedInUserId = JSON.parse(atob(token.split('.')[1])).id;
 
     useEffect(() => {
         getSpotById(id)
@@ -57,6 +61,13 @@ function SpotPage() {
             .catch(error => setError(error.message))
     }
 
+    const handleDeleteSpot = () => {
+        if(!window.confirm('Are you sure you want to delete this spot?')) return;
+        deleteSpot(id)
+            .then(()=> navigate('/'))
+            .catch(error => setError(error.message))
+    }
+
     if (isLoading) return <div>Loading...</div>;
     if (error) return <div>{error}</div>;
 
@@ -70,6 +81,12 @@ function SpotPage() {
                     <h1>{spot.name}</h1>
                     <p>Location: {spot.city}</p>
                     <p>Instagram: {spot.instagram}</p>
+                        {token && loggedInUserId === spot.created_by && (
+                            <div className='owner-actions'>
+                                <button>Edit Spot</button>
+                                <button onClick={handleDeleteSpot}>Delete Spot</button>
+                            </div>
+                        )}
 
                     <div className='review-section'>
                         <div className='review-section-header'>
