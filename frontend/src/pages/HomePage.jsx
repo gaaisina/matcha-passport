@@ -21,7 +21,6 @@ function HomePage() {
         getSpots()
             .then(data => {
                 setSpots(data);
-                console.log(data)
                 setIsLoading(false);
             })
             .catch(error => {

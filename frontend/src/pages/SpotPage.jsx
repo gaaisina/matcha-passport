@@ -2,7 +2,7 @@ import {useState, useEffect } from 'react'
 import {useNavigate, useParams, Link} from 'react-router-dom'
 import '../styles/SpotPage.css'
 import Navbar from '../components/Navbar.jsx'
-import { getSpotById, editSpot, deleteSpot, getReviews, addReview} from '../services/apiService'
+import { getSpotById, editSpot, deleteSpot, getReviews, addReview, addStamp} from '../services/apiService'
 
 function SpotPage() {
     const [spot, setSpot] = useState(null) // null because the object shouldnt exist until the fetch returns
@@ -10,6 +10,8 @@ function SpotPage() {
     const [reviewText, setReviewText] = useState('');
     const [reviewRating, setReviewRating] = useState('');
     const [showForm, setShowForm] = useState(false);
+    const [stampMessage, setStampMessage] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(true)
 
@@ -19,7 +21,15 @@ function SpotPage() {
 
     const token = localStorage.getItem('token');
 
-    const loggedInUserId = JSON.parse(atob(token.split('.')[1])).id;
+
+    const getIdFromToken = () => {
+        try {
+            const token = localStorage.getItem('token');
+            if (!token) return null;
+            return JSON.parse(atob(token.split('.')[1])).id;
+        } catch { return null; }
+    };
+    const loggedInUserId = getIdFromToken();
 
     useEffect(() => {
         getSpotById(id)
@@ -61,6 +71,14 @@ function SpotPage() {
             .catch(error => setError(error.message))
     }
 
+    const handleStamp = () => {
+        setError('')
+        addStamp({spot_id: id})
+            .then(() => setStampMessage('Added to your passport!'))
+            .catch(() => {
+                setErrorMessage("You've already stamped this spot")
+            })
+    }
     const handleDeleteSpot = () => {
         if(!window.confirm('Are you sure you want to delete this spot?')) return;
         deleteSpot(id)
@@ -81,12 +99,19 @@ function SpotPage() {
                     <h1>{spot.name}</h1>
                     <p>Location: {spot.city}</p>
                     <p>Instagram: {spot.instagram}</p>
-                        {token && loggedInUserId === spot.created_by && (
-                            <div className='owner-actions'>
-                                <button>Edit Spot</button>
-                                <button onClick={handleDeleteSpot}>Delete Spot</button>
-                            </div>
+                    <div className='owner-actions'>
+                        {token && (
+                            <>
+                                <button className='stamp-btn' onClick={handleStamp}>I've been here</button>
+                                {stampMessage && (<p role='status'>{stampMessage}</p>)}
+                                {errorMessage && (<p role='status'>{errorMessage}</p>)}
+                            </>
                         )}
+
+                        {token && loggedInUserId === spot.created_by && (
+                                <button className='delete-btn' onClick={handleDeleteSpot}>Delete Spot</button>
+                        )}
+                    </div>
 
                     <div className='review-section'>
                         <div className='review-section-header'>
@@ -100,7 +125,8 @@ function SpotPage() {
                                 <form onSubmit={handleAddReview}>
                                     <div>
                                         <label htmlFor='reviewText'>Add text:</label>
-                                        <textarea                                            type='text'
+                                        <textarea
+                                            type='text'
                                             id='reviewText'
                                             value={reviewText}
                                             // when the user types, update what they see

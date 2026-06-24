@@ -1,3 +1,5 @@
+import'./SpotCard.css'
+
 function SpotCard({ spot }) {
     return (
         <div className="spot-card">
