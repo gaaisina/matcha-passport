@@ -119,7 +119,9 @@ function SpotPage() {
                             {token && (
                                 <button onClick={() => setShowForm(!showForm)} aria-expanded={showForm}>Add review</button>
                             )}
+                        </div>
 
+                        <div className='review-form'>
 
                             {showForm && (
                                 <form onSubmit={handleAddReview}>
