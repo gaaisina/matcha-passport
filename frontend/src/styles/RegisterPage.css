@@ -67,6 +67,10 @@
 }
 
 .register-section button:hover {
-    transform: scale(1.05);
+    background: #e8e0d0;
 }
 
+.register-section button:focus-visible {
+    outline: 2px solid #FAF7F2;
+    outline-offset: 2px;
+}

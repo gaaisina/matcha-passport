@@ -18,7 +18,15 @@ const path = require('path');       // safely builds file paths that work on any
 // Browsers BLOCK requests from one website to another by default.
 // CORS tells the browser: "these specific frontend URLs are allowed to talk to me."
 // Without this, the React/Vue frontend would get blocked errors in the console.
-app.use(cors());
+app.use(cors({
+    origins: [
+        'http://localhost:5173',
+        'https://cc251002-11229.node.ustp.cloud',
+        'https://cc251002-11229.node.fhstp.cc'
+    ],
+    credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 
 
 

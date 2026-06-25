@@ -1,9 +1,12 @@
 .stamp-card {
-    --r: 20px;                /* perforation radius — controls notch size */
-    aspect-ratio: 1.5;
-    padding: calc(var(--r));   /* the perforation inset + inner spacing */
-    background: #52785a;      /* matcha green instead of the sage, to fit your palette */
-    color: #FAF7F2;           /* light text — readable on the green */
+    --r: 14px;
+    aspect-ratio: 1.4;
+    max-width: 220px;
+    width: 100%;
+    margin: 0 auto;
+    padding: calc(var(--r));
+    background: #52785a;
+    color: #FAF7F2;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -23,7 +26,7 @@
 
 .stamp-card h2 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 1.5rem;
 }
 
 .stamp-card h3 {

@@ -34,21 +34,7 @@ npm run dev
 | Email    | michael@grading.now    |
 | Password | asdf                   |
 
-### Normal User Logins
-**User 1**
-
-| Field    | Value                |
-|----------|----------------------|
-| Email    | user1@grading.now    |
-| Password | asdf                 |
-
-**User 2**
-
-| Field    | Value                |
-|----------|----------------------|
-| Email    | user2@grading.now    |
-| Password | asdf                 |
-
+!only one login credentials because there are no admin-based functions!
 ---
 
 ## 🧭 3. User Flow for Grading

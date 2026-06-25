@@ -86,8 +86,8 @@ function SpotPage() {
             .catch(error => setError(error.message))
     }
 
-    if (isLoading) return <div>Loading...</div>;
-    if (error) return <div>{error}</div>;
+    if (isLoading) return <div className="page-state">Loading...</div>;
+    if (error) return <div className="page-state error">{error}</div>;
 
     return(
         <>

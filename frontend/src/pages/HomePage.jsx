@@ -29,8 +29,8 @@ function HomePage() {
             })
     }, [])
 
-    if (isLoading) return <><Navbar /><div className="spots-content">Loading spots...</div></>;
-    if (error)     return <><Navbar /><div className="spots-content" style={{ color: 'red' }}>{error}</div></>;
+    if (isLoading) return <div className="page-state"><Navbar /><div className="spots-content">Loading spots...</div></div>;
+    if (error)     return <div className="page-statem error"><Navbar /><div className="spots-content" style={{ color: 'red' }}>{error}</div></div>;
     return (
         <>
             <Navbar/>

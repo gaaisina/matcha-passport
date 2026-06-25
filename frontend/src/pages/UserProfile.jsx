@@ -71,10 +71,10 @@ function UserProfile() {
     }
 
     if (isLoading)
-        return <div>Loading user...</div>
+        return <div className="page-state">Loading user...</div>
     // if there is an error, show the error
     if (error)
-        return <div style={{color: 'red'}}>{error}</div>
+        return <div className="page-state error">{error}</div>
     if (!user)
         return <div>User not found...</div>
 
