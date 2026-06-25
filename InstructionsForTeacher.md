@@ -7,7 +7,7 @@
 ```bash
 cd backend
 npm install
-node app
+node app.js
 ```
 
 ```bash(open a new terminal just in case)
@@ -78,10 +78,10 @@ Additional spot functionality will also be added:
 4. _Step four_ — Click on "passport" in the navbar to see your stamps_
 
 ### Essential Features to Test
-- [ User authentication (login/logout) ] 
-- [ Adding a new spot ] 
-- [ Adding a review for it, stamping it, additionally deleting it]
-- [ Editing your user information ] 
+- [ ] - User authentication (login/logout)
+- [ ] - Adding a new spot
+- [ ] - Adding a review for it, stamping it, additionally deleting it
+- [ ] - Editing your user information 
 
 
 ### Edge Cases & Special Sequences
