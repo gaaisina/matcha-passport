@@ -18,6 +18,7 @@
   color: #FAF7F2;
   text-decoration: none;
   font-weight: 700;
+  letter-spacing: 0.05em;
   font-size: 30px;
 }
 
@@ -34,7 +35,8 @@
   color: #F2EDE3;
   text-decoration: none;
   font-size: 25px;
-  font-weight: 500;
+  font-weight: 750;
+  letter-spacing: 0.05em;
   position: relative;
 }
 

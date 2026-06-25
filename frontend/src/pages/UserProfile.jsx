@@ -82,6 +82,7 @@ function UserProfile() {
         <>
             <Navbar/>
             <div className='profile-page'>
+                <h1>My Profile</h1>
                 <div className="profile-fields">
                     <div className="profile-field">
                         <span className="field-label">Username</span>
@@ -93,7 +94,6 @@ function UserProfile() {
                     </div>
                 </div>
 
-                <div className='edit-form'>
                     {showForm && (
                         <form onSubmit={handleSubmit} className="edit-form">
 
@@ -142,7 +142,6 @@ function UserProfile() {
                             </div>
                         </form>
                     )}
-                </div>
 
                 <div className="profile-actions">
                     <button className="btn-edit"  onClick={handleEditForm}>

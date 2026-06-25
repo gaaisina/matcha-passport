@@ -1,98 +1,144 @@
-
-/*.profile-page    { min-height: 100vh; background: #f5f5f5; }*/
-.profile-content {
-    display: flex;
-    justify-content: center;
-    padding: 60px 24px; }
-
-.profile-state {
-    padding: 60px;
-    text-align: center;
-    font-size: 16px;
-    color: #888888;
-}
-.profile-state.error { color: #e53e3e; }
-
-.profile-card {
-    background: #ffffff;
-    border-radius: 28px;
-    padding: 48px 40px;
-    max-width: 480px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+.profile-page {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 20px;
 }
 
+.profile-page h1 {
+    text-align: center;
+    color: #3A5740;
+    font-size: 2rem;
+    margin: 0 0 2rem;
+}
 
+/* the user info card — matches your spot-info box */
 .profile-fields {
-
-    border-top: 1px solid #f0f0f0;
-    /*padding-top: 24px;*/
-    margin-bottom: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 2em 10em;
+    border: 2px solid #3A5740;
+    border-radius: 28px;
+    padding: 30px 40px;
+    margin-top: 2rem;
 }
 
 .profile-field {
     display: flex;
-    /*justify-content: space-between;*/
-    /*align-items: flex-start;*/
-    gap: 16px;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
 }
 
 .field-label {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #3A5740;
-    min-width: 60px;
-    padding-top: 2px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #5a6b52;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
 }
 
 .field-value {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     color: #3A5740;
-    flex: 1;
-    text-align: right;
-    word-break: break-word;
 }
 
-.profile-actions {
+/* the edit form */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #e0e8dc;
+    border-radius: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #3A5740;
+}
+
+.form-input {
+    padding: 10px 12px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3A5740;
+}
+
+.edit-actions {
     display: flex;
     gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
 }
 
+/* buttons — reuse your patterns */
+.btn-primary,
 .btn-edit {
-    padding: 0 28px;
-    height: 46px;
-    border-radius: 16px;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 14px;
     background: #3A5740;
     color: #FAF7F2;
     font-size: 15px;
     font-weight: 700;
-    border: none;
     cursor: pointer;
-    transition: opacity 0.2s;
-    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.2s;
 }
 
-.btn-edit:hover { background-color: brown; }
+.btn-primary:hover,
+.btn-edit:hover {
+    background: #29402a;
+}
 
-.btn-logout {
-    padding: 0 28px;
-    height: 46px;
-    border-radius: 16px;
-    background: #ffffff;
-    color: #1E180E;
+.btn-secondary {
+    padding: 12px 24px;
+    border-radius: 14px;
     font-size: 15px;
     font-weight: 700;
-    border: 1.5px solid #1E180E;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
-    font-family: Arial, Helvetica, sans-serif;
+    border: 2px solid #a33;
+    background: transparent;
+    color: #a33;
 }
 
-.btn-logout:hover { background: #bf2222; border-color: #1E180E; }
+.btn-logout {
+    padding: 14px 36px;
+    border: 2px solid #a33;
+    border-radius: 14px;
+    background: transparent;
+    color: #a33;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-logout:hover, .btn-secondary:hover {
+    background: #a33;
+    color: #FAF7F2;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+
+/* focus states — accessibility */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-edit:focus-visible,
+.btn-logout:focus-visible {
+    outline: 2px solid #3A5740;
+    outline-offset: 2px;
+}
