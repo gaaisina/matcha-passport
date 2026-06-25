@@ -4,7 +4,7 @@ body{
 }
 
 .home-page{
-    padding: 2rem;
+    padding: 3rem;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -45,17 +45,12 @@ body{
 }
 
 .spots-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
-    /*padding: 2rem;*/
 }
 
-.spot-card {
-    width: 300px;
-}
-
-.spot-card a {
+.spots-grid a {
     text-decoration: none;
-    display: block;
+    color: inherit;   /* so the text uses your colors, not link orange */
 }

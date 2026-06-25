@@ -36,7 +36,7 @@ function HomePage() {
             <Navbar/>
             <div className='home-page'>
                 <div className='home-header'>
-                    <h1>Discover the Spots</h1>
+                    <h1>Discover All Spots</h1>
                     {token && (
                         <Link to='/add-spot' className='add-btn'>Add a spot</Link>
                     )}
