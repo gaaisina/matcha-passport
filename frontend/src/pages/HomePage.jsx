@@ -34,7 +34,7 @@ function HomePage() {
     return (
         <>
             <Navbar/>
-            <div className='home-page'>
+            <main className='home-page'>
                 <div className='home-header'>
                     <h1>Discover All Spots</h1>
                     {token && (
@@ -52,7 +52,7 @@ function HomePage() {
                         </Link>
                     ))}
                 </div>
-            </div>
+            </main>
         </>
 
     )

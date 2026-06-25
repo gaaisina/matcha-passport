@@ -28,7 +28,8 @@ function RegisterPage() {
 
 
     return (
-        <div className='register-section'>
+
+        <main className='register-section'>
             <div className="register-card">
                 <h1>Register</h1>
                 {error && <p style={{color: '#F2EDE3'}}>{error}</p>}
@@ -68,7 +69,7 @@ function RegisterPage() {
                     <button type="submit">Register</button>
                 </form>
             </div>
-        </div>
+        </main>
     )
 }
 

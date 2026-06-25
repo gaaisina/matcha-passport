@@ -25,11 +25,11 @@ function PassportPage() {
                 setError(error.message)
                 setIsLoading(false)
             })
-    })
+    }, [])
     return (
         <>
             <Navbar/>
-            <div className='passport-page'>
+            <main className='passport-page'>
 
                 <div className='passport-header'>
                     <h1>Your Stamps</h1>
@@ -43,7 +43,7 @@ function PassportPage() {
                         <Stamp key={stamp.id} stamp={stamp}/>
                     ))}
                 </div>
-            </div>
+            </main>
         </>
     )
 }

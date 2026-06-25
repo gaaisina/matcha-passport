@@ -92,7 +92,7 @@ function SpotPage() {
     return(
         <>
             <Navbar/>
-            <div className='spot-page-container'>
+            <main className='spot-page-container'>
                 <Link to='/' className='back-link'>← Back to spots</Link>
                 <div className='spot-info'>
 
@@ -171,7 +171,7 @@ function SpotPage() {
                         </ul>
                     </div>
                 </div>
-            </div>
+            </main>
         </>
     )
 }

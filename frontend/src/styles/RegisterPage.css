@@ -12,7 +12,7 @@
     text-align: center;
     font-weight: 800;
     font-size: 32px;
-    color: #1E180E;
+    color: #FAF7F2;
     margin: 0 0 24px;
 }
 
@@ -44,7 +44,7 @@
     box-sizing: border-box;
     margin-bottom: 20px;
     color: #1E180E;
-    background: #ffffff;
+    background: #FAF7F2;
     outline: none;
     transition: border-color 0.2s;
 }
@@ -58,11 +58,12 @@
     height: 48px;
     border: none;
     border-radius: 16px;
-    color: #6B9B72;
+    color: #3A5740;
     font-size: 20px;
     font-weight: 700;
     cursor: pointer;
     margin-top: 8px;
+    background: #FAF7F2;
 }
 
 .register-section button:hover {

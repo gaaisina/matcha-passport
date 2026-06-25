@@ -90,13 +90,13 @@
 ---
 ## Day Nr. 9 – [25.06.26]
 - ✅ **What I worked on today:**
-  started the frontend
+  sfinsihed the frontend, styling tried to host
 - 💡 **Biggest learning:**
-  need to go through front end theory
+  styling is not my forte :)
 - ❌ **Biggest mistake/blocker:**
-  forgetting how to use react
+  forgetting css
 - 📌 **Notes for tomorrow:**
-  do a lot of frontend
+  have a great presentation!
 ---
 ## 🧠 Part 2: Final Personal Reflection
 
@@ -106,26 +106,30 @@
 
 ### 🌟 What worked well for you during the CCL?
 
-
+I honestly think the timeline worked pretty well. I asked Claude to plan out my weeks accordingly to my idea, and by having at least a vague plan i could follow really kept me consistent.
 
 ---
 
 ### 🧩 What were your biggest challenges or struggles?
 
-
+Deploying and front end. I feel more confident in my knowledge of backend, so that part was definitely easier, but I managed to tackle frontend still!
 
 ---
 
 ### 🔍 What did you manage to understand better during these two weeks?
 
-
+I think I definitely deepened my knowledge of React, because I spent a lot of time on it. And I recapped everything that we learned in SSC. 
+I also learned that i need to slow down while coding, because i make a lot of typos which in the end slows down my progress.
 
 ---
 
 ### 🕳️ What do you still struggle with?
 
-
+React definitely. I feel like there is still so much to learn, and it feels scary.
 
 ---
 
 ### 🚀 Looking back to the start of the semester: Did you think you'd be able to build the app you delivered? Why or why not?
+
+To be honest, no. In the beginning I felt really overwhelmed with all the new content coming in. But after I really took my time to study and understand the theory it became much easier.
+I was still very nervous right before ccl. But, after creating the plan and actually starting I realised that I didn't overdo it with the scope of the project, and it went pretty smoothly.

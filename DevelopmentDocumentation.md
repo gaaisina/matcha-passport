@@ -5,29 +5,28 @@
 ## 💻 1. Hosting Setup
 
 ### Where & How
-> _Describe where your app is hosted, e.g., locally, on a VPS, Vercel, Render, Railway, etc._
+> The application is hosted on the Campus Cloud. The MySQL database runs on the course db server (atp.fhstp.ac.at)
 
 ### Tools & Services Used
-| Purpose       | Tool / Service         |
-|---------------|------------------------|
-| Frontend      | _e.g., React, Vite_    |
-| Backend       | _e.g., Node.js, Express_ |
-| Database      | _e.g., PostgreSQL, MongoDB_ |
-| Hosting       | _e.g., Render, Vercel, localhost_ |
-| Other         | _e.g., Cloudinary, Stripe, etc._ |
+| Purpose       | Tool / Service   |
+|---------------|------------------|
+| Frontend      | React, Vite      |
+| Backend       | Node.js, Express |
+| Database      | MySQL            |
+| Hosting       | localhost:3000_  |  
+
 
 ### Deployment
-- **Frontend:** _Explain how the frontend is served, e.g., `npm run build` → deployed to Vercel_
-- **Backend:** _Explain how the backend runs, e.g., Node server on Render, started via `npm run start`_
+- **Frontend:** Built with 'npm run build' (Vite produces a bundle in /dist), served on Campus Cloud.
+- **Backend:** Node/Express server started with 'node app.js'
 
 ---
 
 ## 🗃️ 2. Source Code Submission
 
 - **ZIP file:** Uploaded to eCampus ✅
-- **GitLab repository:** [Insert repository link here]
+- **GitLab repository:** [https://git.nwt.fhstp.ac.at/cc251002/ccl-2-cc-251002.git]
 
-> The repository includes a `README.md` explaining the project to third parties.
 
 ---
 
@@ -36,10 +35,9 @@
 _Briefly describe your approach to code clarity:_
 
 - Comments are added where logic is non-obvious or complex.
-- Variable and function names follow clear, descriptive conventions (e.g., `getUserById`, `isAuthenticated`).
-- The codebase is structured to separate concerns (routes, controllers, components, etc.).
-
-> _Optionally note any areas you chose to clean up or any known rough edges you left intentionally._
+- Variable and function names follow clear, descriptive conventions (e.g., `getUserById`, `getIdFromToken`, `handleLogin`, `getStamps`).
+- The codebase is structured to separate concerns (routes, controllers, components). 
+- The navbar is dynamic because it checks if there is a token in localStorage, it doesn't check its validity, so after an hour you have to log out manually
 
 ---
 
@@ -47,20 +45,26 @@ _Briefly describe your approach to code clarity:_
 
 ```
 /backend
-  ├── routes/         # API route definitions
   ├── controllers/    # Business logic per route
-  ├── models/         # Database models / schemas
-  ├── middleware/     # Auth, error handling, etc.
-  └── server.js       # Entry point
+  ├── logs/           # logging all the request for easier debugging
+  ├── models/         # Database models 
+  ├── routes/         # API route definitions
+  ├── services/       # Auth, database connection
+  ├── utils/          # fail function, that is reused in all the files
+  └── app.js          # Entry point
 
 /frontend
-  ├── components/     # Reusable UI components
-  ├── pages/          # Page-level views
-  ├── styles/         # CSS / styling files
-  └── main.jsx        # Entry point
+  ├── components/        # Reusable UI components
+  ├── pages/             # Page-level views
+  ├── services/          # API connection
+  ├── styles/            # CSS / styling files
+  ├── app.jsx            # Entry point
+  ├──.env.development    # server name
+  └── .env.production    # hosting 
+  
 ```
 
-> _Adjust the tree above to match your actual project structure AND EXPLAIN HOW AND WHY YOU DESIGNED IT THAT WAY._
+> To be completely honest, I designed it this way, because this is the only way I know how. This is what we learned during the semester, so I wanted to apply it to my own project
 
 ---
 
@@ -68,37 +72,41 @@ _Briefly describe your approach to code clarity:_
 
 ### Problem & Purpose
 > _What does your app do? What problem does it solve?_
-> _e.g., "This app allows students to submit assignments and receive feedback from teachers in real time."_
+This app allows people to discover specifically matcha spots all over the world, add reviews to them, look them up on instagram. The main feature is the passport - you stamp every spot that you went to, 
+and it gets saved in the passport, where you can see all your stamps
 
 ### Main Flow
-1. _Step 1 — e.g., User registers or logs in_
-2. _Step 2 — e.g., User lands on the dashboard_
-3. _Step 3 — e.g., User creates / views / interacts with [core feature]_
-4. _Step 4 — e.g., Admin manages users or content via a separate view_
+1. User registers or logs in (JWT issued and stored)
+2. User lands on the homepage showing all matcha spots
+3. User clicks a spot to view details and reviews; logged-in users can add a review,
+   add the spot to their passport, or add a new spot
+4. User views their passport page (collected stamps) and their profile (where they can
+   edit their account details)
 
 ### Features to Test
-- [ ] _Feature 1 — e.g., Registration and login_
-- [ ] _Feature 2 — e.g., Core CRUD functionality_
-- [ ] _Feature 3 — e.g., Role-based access (admin vs. user)_
-- [ ] _Feature 4 — add more as needed_
+- [ Registration and login ]
+- [ Browse spots (homepage) and view single spot with the reviews ] 
+- [ Add a spot (only for logged in users), delete own spot (only if you added it)] 
+- [ Add a review with the rating ]
+- [ Stamp the passport and check the passport ]
+- [ Edit profile, log out ]
 
 ### Design Decisions
-> _Highlight any deliberate choices, e.g.:_
-> - _"We chose a REST API over GraphQL for simplicity."_
-> - _"Authentication is handled with JWT stored in httpOnly cookies."_
-> - _"We used [library] to handle [problem] because..."_
+> - Rest API with Express for simplicity
+> - Authentication is handled with JWT stored in localStorage
+> - Owner-only actions (delete spot, edit profile) are enforced via backend(checking the authenticated user id)
+
 
 ### Known Issues & Limitations
-- _e.g., No email verification on registration_
-- _e.g., Mobile layout not fully optimized_
-- _e.g., Error messages are generic in some edge cases_
+- Navbar reflects token presence in localStorage, not validity (expired token appears logged in until backend call rejects it)
+- No email verification on registration
+- Mobile layout not fully optimized
+- Review render all at once. At a bigger scale a dropdown to see all reviews would be needed
 
 ---
 
 ## ♿ 6. Accessibility
 
-> _If you implemented WCAG accessibility features, describe them here briefly and submit separately(!!) on eCampus._
-
+> The app targets WCAG Level A: semantic HTML, every form input has a label, contrast was checked
 ---
 
-> ⚠️ **Reminder:** Replace all placeholder text before submission. Incomplete sections may result in point deductions.

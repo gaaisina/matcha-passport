@@ -81,7 +81,7 @@ function UserProfile() {
     return (
         <>
             <Navbar/>
-            <div className='profile-page'>
+            <main className='profile-page'>
                 <h1>My Profile</h1>
                 <div className="profile-fields">
                     <div className="profile-field">
@@ -152,7 +152,7 @@ function UserProfile() {
                         Log Out
                     </button>
                 </div>
-            </div>
+            </main>
         </>
     )
 }

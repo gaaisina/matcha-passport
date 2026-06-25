@@ -50,9 +50,9 @@
   gap: 40px;
   text-decoration: none;       /* kill the link underline */
   padding: 8px 18px;           /* makes it button-sized */
-  border-radius: 20px;         /* rounded pill shape */
+  border-radius: 16px;         /* rounded pill shape */
   font-weight: 600;
-  color: #6B9B72;
+  color: #3A5740;
   background: #F2EDE3;
   transition: background 0.2s, color 0.2s;
 

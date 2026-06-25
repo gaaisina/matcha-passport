@@ -1,0 +1,40 @@
+.stamp-card {
+    --r: 20px;                /* perforation radius — controls notch size */
+    aspect-ratio: 1.5;
+    padding: calc(var(--r));   /* the perforation inset + inner spacing */
+    background: #52785a;      /* matcha green instead of the sage, to fit your palette */
+    color: #FAF7F2;           /* light text — readable on the green */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+
+    /* the perforated edge effect */
+    mask:
+            radial-gradient(50% 50%, #0000 66%, #000 67%) round
+            var(--r) var(--r) / calc(2*var(--r)) calc(2*var(--r)),
+            conic-gradient(#000 0 0) content-box;
+    -webkit-mask:
+            radial-gradient(50% 50%, #0000 66%, #000 67%) round
+            var(--r) var(--r) / calc(2*var(--r)) calc(2*var(--r)),
+            conic-gradient(#000 0 0) content-box;
+}
+
+.stamp-card h2 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.stamp-card h3 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+.stamp-card p {
+    margin: 0;
+    font-size: 1.5rem;
+    opacity: 0.85;
+}

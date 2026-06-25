@@ -23,7 +23,7 @@ function LoginPage() {
             .catch(error => setError(error.message))
     }
     return (
-            <div className='login-section'>
+            <main className='login-section'>
                 <div className='login-card'>
                     <h1>Login</h1>
                 {/*    render the error if there is one*/}
@@ -54,7 +54,7 @@ function LoginPage() {
                         <button type="submit">Login</button>
                     </form>
                 </div>
-            </div>
+            </main>
     )
 }
 

@@ -1,0 +1,16 @@
+.passport-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.passport-header h1 {
+    color: #3A5740;
+    margin: 0 0 1.5rem;
+}
+
+.stamps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 4rem;
+}
