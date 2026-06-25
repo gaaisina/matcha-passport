@@ -51,7 +51,7 @@ function SpotPage() {
                 setError(error.message)
                 setIsLoading(false)
             })
-        },[])
+        },[id])
     // add review logic:
     // post the review, get teh updated list, then show it
     const handleAddReview = (e) => {
