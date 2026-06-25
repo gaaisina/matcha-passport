@@ -25,7 +25,7 @@ async function authenticateUser({email, password}, res, next) {
             return next(fail(404, 'user not found'))
         }
         if(await checkPassword(password, user.password)) {
-            const accessToken = jwt.sign({id: user.id, username: user.username}, access_token_secret, {expiresIn: '1h'});
+            const accessToken = jwt.sign({id: user.id, username: user.username}, access_token_secret, {expiresIn: '24h'});
             res.status(200).json({token: accessToken})
         } else {
             return next(fail(401, 'email or password incorrect'))
