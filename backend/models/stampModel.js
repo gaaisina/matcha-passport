@@ -2,7 +2,7 @@ const db = require('../services/database').config;
 
 let getStamps = async(user_id) => {
     try {
-        let data = await db.query('SELECT * FROM ccl2_stamps WHERE user_id = ?',[user_id]);
+        let data = await db.query('SELECT ccl2_stamps.id, ccl2_stamps.visited_on, ccl2_spots.name, ccl2_spots.city FROM ccl2_stamps JOIN ccl2_spots ON ccl2_stamps.spot_id = ccl2_spots.id WHERE ccl2_stamps.user_id = ?',[user_id]);
         return data[0];
     } catch(error) {
         throw error
@@ -24,9 +24,9 @@ let checkStampByUserAndSpot = async(user_id, spot_id) => {
 }
 
 let addStamp = async(stampData) => {
-    let {user_id, spot_id, note} = stampData;
+    let {user_id, spot_id} = stampData;
     try {
-        let data = await db.query('INSERT INTO ccl2_stamps(user_id, spot_id, visited_on, note) VALUES(?, ?, CURDATE(), ?)', [user_id, spot_id, note])
+        let data = await db.query('INSERT INTO ccl2_stamps(user_id, spot_id, visited_on) VALUES(?, ?, CURDATE())', [user_id, spot_id])
         return data[0];
     } catch(error) {
         throw error

@@ -11,9 +11,9 @@ function Navbar() {
             <div className="nav-links">
                 {token ? (
                     <>
-                        <Link to="/">Spots</Link>
-                        <Link to='/passport'>Passport</Link>
-                        <Link to='/profile'>Profile</Link>
+                        <Link to="/">spots</Link>
+                        <Link to='/passport'>passport</Link>
+                        <Link to='/profile'>profile</Link>
                     </>
                 ) : (
                     <>

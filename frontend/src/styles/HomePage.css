@@ -1,42 +1,61 @@
-body {
+body{
     background-color: #FAF7F2;
     margin: 0;
+}
+
+.home-page{
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .home-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2em 4em;
+    /*padding: 2em 4em;*/
 }
 
 .home-header h1 {
     color: #3A5740;
 }
-.home-header button {
-    width: 20%;
-    height: 48px;
-    border: none;
+.add-btn {
+    padding: 14px 28px;
+    border: 2px solid #3A5740;
     border-radius: 16px;
     background: #3A5740;
     cursor: pointer;
-    /*margin-top: 8px;*/
-}
-
-.home-header button a {
     color: #FAF7F2;
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
+    display: inline-block;
+    align-items: center;
+}
+
+.add-btn:hover {
+    background: #29402a;
+    color: #FAF7F2;
+    border: 2px solid #3A5740;
+}
+
+.add-btn:focus-visible {
+    outline: 2px solid #3A5740;
+    outline-offset: 2px;
 }
 
 .spots-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
-    padding: 2rem;
+    /*padding: 2rem;*/
 }
 
 .spot-card {
     width: 300px;
+}
+
+.spot-card a {
+    text-decoration: none;
+    display: block;
 }

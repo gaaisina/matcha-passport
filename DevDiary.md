@@ -81,13 +81,12 @@
 ---
 ## Day Nr. 8 – [24.06.26]
 - ✅ **What I worked on today:**
-  started the frontend
+ finished the frontend(logic, how pages communicate)
 - 💡 **Biggest learning:**
-  need to go through front end theory
 - ❌ **Biggest mistake/blocker:**
-  forgetting how to use react
+  typos
 - 📌 **Notes for tomorrow:**
-  do a lot of frontend
+  finish styling, try deploying
 ---
 ## Day Nr. 9 – [25.06.26]
 - ✅ **What I worked on today:**

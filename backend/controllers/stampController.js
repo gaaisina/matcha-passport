@@ -24,7 +24,6 @@ async function addStamp(req, res, next) {
             const stampData = {
                 user_id: req.user.id,
                 spot_id: req.body.spot_id,
-                note: req.body.note
             }
             let stamp = await stampModel.addStamp(stampData)
             return res.status(200).json({ message: 'stamp added successfully' })
