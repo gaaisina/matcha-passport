@@ -2,7 +2,7 @@ import {useState, useEffect } from 'react'
 import {useNavigate, useParams, Link} from 'react-router-dom'
 import '../styles/SpotPage.css'
 import Navbar from '../components/Navbar.jsx'
-import { getSpotById, editSpot, deleteSpot, getReviews, addReview, addStamp} from '../services/apiService'
+import { getSpotById, deleteSpot, getReviews, addReview, addStamp} from '../services/apiService'
 
 function SpotPage() {
     const [spot, setSpot] = useState(null) // null because the object shouldnt exist until the fetch returns

@@ -4,15 +4,7 @@ const jwt = require('jsonwebtoken')
 require('dotenv').config();
 const access_token_secret = process.env.access_token_secret
 
-async function getUsers(req, res, next) {
-    try {
-        let users = await userModel.getUsers();
-        return res.json(users);
-    } catch(error) {
-        console.log(error)
-        next(fail(500, 'something went wrong'))
-    }
-}
+
 
 async function getUser(req, res, next) {
     try {
@@ -72,7 +64,6 @@ async function deleteUser(req, res, next) {
     }
 }
 module.exports = {
-    getUsers,
     getUser,
     createUser,
     editUser,

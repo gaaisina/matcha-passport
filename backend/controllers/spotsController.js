@@ -43,30 +43,6 @@ async function addSpot(req, res, next) {
     }
 }
 
-async function editSpot(req, res, next) {
-    try {
-        // Whitelist the editable fields instead of passing req.body straight through.
-        // This stops a client from sneaking in fields we don't want them to change —
-        // e.g. created_by (which would let them steal/reassign ownership) or any other column.
-        // The endpoint's contract is now explicit: only these three fields can be edited.
-        const editedData = {
-            name: req.body.name,
-            city: req.body.city,
-            instagram: req.body.instagram
-        }
-        // pass the user id from the verified jwt
-        let spot = await spotsModel.editSpot(editedData, req.params.id, req.user.id);
-        // checking the affected rows, to see if anything changed, if something changed then return the json
-        // if an error wa returned, that means that the id of the logged in user  didn't match the ine who created the spot and they cant edit or delete it
-        if (spot.affectedRows > 0) {
-            return res.status(200).json({ message: 'spot updated successfully' });
-        } else {
-            next(fail(403, 'you are not allowed to edit this spot'))
-        }
-    } catch(error) {
-        next(fail(500,'something went wrong'))
-    }
-}
 
 async function deleteSpot(req, res, next) {
     try {
@@ -84,6 +60,5 @@ module.exports = {
     getSpots,
     getSpot,
     addSpot,
-    editSpot,
     deleteSpot
 }

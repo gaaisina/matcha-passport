@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
-import {useNavigate, useParams, Link} from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 import '../styles/PassportPage.css'
 import Navbar from '../components/Navbar.jsx'
 import Stamp from '../components/Stamp.jsx'
 import { getStamps } from '../services/apiService'
 
 function PassportPage() {
-    const [stamp, setStamp] = useState(null);
     const [stamps, setStamps] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('');

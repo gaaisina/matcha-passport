@@ -2,7 +2,7 @@ import {useState, useEffect } from 'react'
 import {useNavigate, useParams, Link} from 'react-router-dom'
 import '../styles/UserProfile.css'
 import Navbar from '../components/Navbar.jsx'
-import {getUserById, editUser, deleteUser} from '../services/apiService'
+import {getUserById, editUser} from '../services/apiService'
 
 function UserProfile() {
     const [user, setUser] = useState(null);

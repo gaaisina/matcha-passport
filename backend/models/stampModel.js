@@ -34,18 +34,9 @@ let addStamp = async(stampData) => {
 }
 
 
-let deleteStamp = async(id, user_id) => {
-    try {
-        let data = await db.query('DELETE FROM ccl2_stamps WHERE id = ? AND user_id = ?', [id, user_id]);
-        return data[0]
-    } catch(error) {
-        throw error
-    }
-}
 
 module.exports = {
     getStamps,
     addStamp,
-    deleteStamp,
     checkStampByUserAndSpot
 }

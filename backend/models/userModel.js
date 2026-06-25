@@ -4,14 +4,6 @@ const bcrypt = require('bcrypt');
 // we don't want  the controller to access all the users.
 // so we will write a function that will sned back users
 
-let getUsers = async () => {
-    try {
-        let result = await db.query('SELECT id, username, email FROM ccl2_users');
-        return result[0];
-    } catch(error) {
-        throw error;
-    }
-}
 
 let getUser = async (id) => {
     try {
@@ -55,7 +47,6 @@ let deleteUser = async (id) => {
 
 
 module.exports = {
-    getUsers,
     getUser,
     createUser,
     editUser,
