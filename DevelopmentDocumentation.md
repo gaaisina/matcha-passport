@@ -59,8 +59,8 @@ _Briefly describe your approach to code clarity:_
   ├── services/          # API connection
   ├── styles/            # CSS / styling files
   ├── app.jsx            # Entry point
-  ├──.env.development    # server name
-  └── .env.production    # hosting 
+  ├──.env.development    # local server url
+  └── .env.production    # backend url for hosting 
   
 ```
 

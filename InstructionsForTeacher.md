@@ -10,8 +10,8 @@ npm install
 node app.js
 ```
 
-```bash(open a new terminal just in case)
-cd ../frontend
+```bash - open a new terminal 
+cd /frontend
 npm install
 npm run dev
 ```
@@ -53,9 +53,9 @@ Additional spot functionality will also be added:
     If you added the spot(owner):
     - you can delete it
 
-> _Where your frontend runs, e.g., `https://your-frontend.node.ustp.cloud`_
+> _Where your frontend runs, e.g., `https://cc251002-11229.node.ustp.cloud`_
 
-> _Where your backend runs, e.g., `https://your-backend.node.ustp.cloud`_
+> _Where your backend runs, e.g., `https://cc251002-11226.node.ustp.cloud`_
 
 ### What to Click
 1. _Step one — Navigate to the login page_
